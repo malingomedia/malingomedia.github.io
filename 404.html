@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | Malingo</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/logo/favicon-32.png">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    (function() {
+      var p = decodeURIComponent(window.location.pathname || '').toLowerCase();
+      if (p.indexOf('malingo portfolio 2026.pdf') !== -1 || p === '/malingo' || p === '/malingo.html') {
+        window.location.replace('https://malingo.in/');
+      } else if (p.indexOf('brand outreach portfolio 2026.pdf') !== -1 || p === '/tbo' || p === '/tbo.html') {
+        window.location.replace('https://malingo.in/the-brand-outreach');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-container" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;text-align:center;">
+    <div style="max-width:560px;">
+      <img src="/logo/malingo-logo.webp" alt="Malingo logo" width="842" height="252" style="height:36px;width:auto;margin:0 auto 24px;">
+      <h1 class="subpage-h1" style="font-size:2.2rem;margin-bottom:14px;">Page Not Found</h1>
+      <p class="subpage-lead" style="margin:0 auto 28px;">The page or file you requested has moved. Explore Malingo’s services, case studies, or PR &amp; reputation vertical below.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="/" class="btn-cta"><span>Back to Homepage</span></a>
+        <a href="/the-brand-outreach" class="btn-secondary"><span>PR &amp; Reputation</span></a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MALINGO x THE BRAND OUTREACH - INTERACTIVE APPLICATION SCRIPT
+   MALINGO MEDIA GROUP - INTERACTIVE APPLICATION SCRIPT
    Silent Experience (Zero Audio Effects, Zero Revolving 3D Logos)
    ========================================================================== */
 
@@ -68,7 +68,7 @@ function initCustomCursor() {
 // --- Subtle Ambient Particle Backdrop (Zero Revolving Logos, Zero Click Handlers, Zero Sound) ---
 function initThreeScene() {
   const canvas = document.getElementById('webgl-canvas');
-  if (!canvas || typeof THREE === 'undefined' || prefersReducedMotion()) {
+  if (!canvas || typeof THREE === 'undefined' || prefersReducedMotion() || window.innerWidth <= 768 || !hasFinePointer()) {
     if (canvas) canvas.style.display = 'none';
     return;
   }
@@ -270,7 +270,14 @@ function initMobileMenu() {
 // --- Live Animated Counter on Scroll ---
 function initAnimatedCounters() {
   const counters = document.querySelectorAll('.counter-val');
+  if (!counters.length) return;
   let animated = false;
+
+  function formatCounter(val, isDecimal, useComma) {
+    if (isDecimal) return val.toFixed(1);
+    const rounded = Math.floor(val);
+    return useComma ? rounded.toLocaleString('en-IN') : String(rounded);
+  }
 
   function runCounters() {
     if (animated) return;
@@ -282,14 +289,17 @@ function initAnimatedCounters() {
       animated = true;
       counters.forEach((counter) => {
         const target = parseFloat(counter.getAttribute('data-target'));
+        if (Number.isNaN(target)) return;
         const isDecimal = target % 1 !== 0;
+        const useComma = counter.getAttribute('data-format') === 'comma';
 
         if (prefersReducedMotion()) {
-          counter.innerText = target;
+          counter.innerText = formatCounter(target, isDecimal, useComma);
           return;
         }
 
-        const duration = 1500;
+        counter.innerText = '0';
+        const duration = 1200;
         const startTime = performance.now();
 
         function update(currentTime) {
@@ -298,12 +308,12 @@ function initAnimatedCounters() {
           const easeOut = 1 - Math.pow(1 - progress, 3);
           const currentVal = target * easeOut;
 
-          counter.innerText = isDecimal ? currentVal.toFixed(1) : Math.floor(currentVal);
+          counter.innerText = formatCounter(currentVal, isDecimal, useComma);
 
           if (progress < 1) {
             requestAnimationFrame(update);
           } else {
-            counter.innerText = target;
+            counter.innerText = formatCounter(target, isDecimal, useComma);
           }
         }
         requestAnimationFrame(update);
@@ -323,7 +333,7 @@ const STAFF_DOSSIER = {
     experience: "8–10 Years Experience",
     badge: "Malingo Founder",
     brand: "tag-malingo",
-    image: "./STAFF/kushagra.webp",
+    image: "/team/kushagra.webp",
     focus: "Performance Media Strategy, Creative Testing & Digital Scaling",
     bio: "Kushagra founded Malingo to bring structured research, disciplined creative testing, and measurable performance marketing to growing brands. Over the past decade, he has guided campaigns spanning Meta, Google, and YouTube across D2C, healthcare, education, and B2B categories — focusing on clear acquisition economics and repeatable creative frameworks.",
     achievements: [
@@ -334,14 +344,15 @@ const STAFF_DOSSIER = {
     skills: ["Growth Strategy", "Performance Paid Media", "Analytics & Attribution", "Creative Direction"]
   },
   shekha: {
-    name: "Shikha Ma'am",
-    title: "Co-Founder & Owner, The Brand Outreach",
+    name: "Shekha Kaul",
+    title: "Co-Founder, The Brand Outreach (PR & Reputation Management)",
     experience: "25+ Years in National Media & PR",
-    badge: "TBO Co-Founder",
+    badge: "PR & Reputation",
     brand: "tag-tbo",
-    image: "./STAFF/shekha mam.webp",
+    image: "/team/shekha-kaul.webp",
+    linkedin: "https://www.linkedin.com/in/shekha-kaul-5b464813",
     focus: "Mainstream Media Relations, Corporate PR & Brand Reputation",
-    bio: "With over 25 years of experience across national news agencies and corporate communications, Shikha Ma'am leads reputation management, mainstream media placement, and executive PR at The Brand Outreach. Her direct editorial relationships across television networks, print publications, and digital newsrooms help brands build lasting public credibility.",
+    bio: "With over 25 years of experience across national news agencies and corporate communications, Shekha Kaul leads reputation management, mainstream media placement, and executive PR at The Brand Outreach, Malingo’s PR vertical. Her direct editorial relationships across television networks, print publications, and digital newsrooms help brands build lasting public credibility.",
     achievements: [
       "25+ years leading national PR initiatives and news agency collaborations across India.",
       "Secured editorial features and leadership interviews across tier-1 television, print, and digital media.",
@@ -350,14 +361,15 @@ const STAFF_DOSSIER = {
     skills: ["Tier-1 Media Relations", "Corporate PR", "Executive Profiling", "Crisis Communications"]
   },
   amit: {
-    name: "Amit Sir",
-    title: "Co-Founder & Owner, The Brand Outreach",
+    name: "Amit Prakash Jha",
+    title: "Co-Founder, The Brand Outreach (PR & Reputation Management)",
     experience: "25+ Years in Media & Corporate Marketing",
-    badge: "TBO Co-Founder",
+    badge: "PR & Reputation",
     brand: "tag-tbo",
-    image: "./STAFF/amit sir.webp",
+    image: "/team/amit-prakash-jha.webp",
+    linkedin: "https://www.linkedin.com/in/amitprakashjha",
     focus: "Enterprise Communications, Media Partnerships & Strategic Outreach",
-    bio: "Amit Sir brings 25+ years of experience across national news agencies and corporate marketing. His work bridges institutional credibility with practical commercial outreach — helping enterprises, listed companies, and regional leaders communicate clearly across national and regional markets.",
+    bio: "Amit Prakash Jha brings 25+ years of experience across national news agencies and corporate marketing. Leading The Brand Outreach, Malingo’s PR vertical, his work bridges institutional credibility with practical commercial outreach — helping enterprises, listed companies, and regional leaders communicate clearly across national and regional markets.",
     achievements: [
       "25+ years in national news agency editorial and commercial leadership.",
       "Led large-scale corporate communication mandates and multi-market outreach campaigns.",
@@ -371,7 +383,7 @@ const STAFF_DOSSIER = {
     experience: "20+ Years in Corporate Sales",
     badge: "Enterprise Sales",
     brand: "tag-tbo",
-    image: "./STAFF/madhur sir.webp",
+    image: "/team/madhur.webp",
     focus: "Enterprise Account Management & Commercial Partnerships (incl. Livanto Green Infra)",
     bio: "With over 20 years in corporate sales and key account leadership, Madhur oversees enterprise client relationships — including Livanto Green Infra and industrial partners. He ensures marketing deliverables connect directly to commercial sales goals, pipeline conversion, and long-term partner value.",
     achievements: [
@@ -387,25 +399,25 @@ const STAFF_DOSSIER = {
     experience: "Operations & Client Delivery Lead",
     badge: "Operations",
     brand: "tag-malingo",
-    image: "./STAFF/aryaman.webp",
+    image: "/team/aryaman.webp",
     focus: "Client Communication, Sprint Delivery & Cross-Team Coordination",
-    bio: "Aryaman leads day-to-day operations across Malingo and The Brand Outreach. As the dedicated point of contact for client teams, he keeps briefs clear, coordinates handoffs between design, video, media, and PR specialists, and ensures timelines and weekly reviews stay on schedule.",
+    bio: "Aryaman leads day-to-day operations across Malingo and its PR vertical, The Brand Outreach. As the dedicated point of contact for client teams, he keeps briefs clear, coordinates handoffs between design, video, media, and PR specialists, and ensures timelines and weekly reviews stay on schedule.",
     achievements: [
       "Maintains strong client retention and satisfaction across 60+ active brand engagements.",
-      "Provides direct client responsiveness without layers of ticketing or slow handoffs.",
+      "Provides direct client responsiveness (15-minute average) without layers of ticketing.",
       "Oversees structured weekly review cycles and on-time deliverable tracking."
     ],
     skills: ["Client Operations", "Account Management", "Delivery Planning", "Cross-Team Coordination"]
   },
   mayank: {
-    name: "Mayank",
+    name: "Mayank Singh",
     title: "Senior Sales & Growth Strategist",
     experience: "10+ Years in Sales & Strategy",
     badge: "Growth Strategy",
     brand: "tag-malingo",
-    image: "./STAFF/mayank.webp",
+    image: "/team/mayank-singh.webp",
     focus: "Client Growth Roadmaps, Funnel Economics & Market Expansion",
-    bio: "Mayank brings over 10 years of commercial sales and strategy experience to client onboarding and growth planning. He works closely with founders to identify conversion bottlenecks, define realistic growth milestones, and align acquisition channels with unit economics.",
+    bio: "Mayank Singh brings over 10 years of commercial sales and strategy experience to client onboarding and growth planning. He works closely with founders to identify conversion bottlenecks, define realistic growth milestones, and align acquisition channels with unit economics.",
     achievements: [
       "Onboarded and advised 80+ growing brands across consumer and B2B sectors.",
       "Co-developed Malingo’s 48-hour onboarding audit to pinpoint funnel and messaging gaps.",
@@ -419,7 +431,7 @@ const STAFF_DOSSIER = {
     experience: "8 Years in Post-Production",
     badge: "Video Production",
     brand: "tag-malingo",
-    image: "./STAFF/dev.webp",
+    image: "/team/dev.webp",
     focus: "Short-Form Reels, Commercial Ad Editing & Motion Graphics",
     bio: "Dev brings 8 years of post-production experience across short-form social content, paid video ads, and brand films. Focused on clear pacing, strong opening hooks, and clean motion graphics, he turns raw footage into videos built to hold attention across Instagram, YouTube, and paid social feeds.",
     achievements: [
@@ -430,12 +442,12 @@ const STAFF_DOSSIER = {
     skills: ["DaVinci Resolve / Premiere", "After Effects Motion", "Retention Pacing", "Ad Video Editing"]
   },
   jeetu: {
-    name: "Jeetu (Jitu)",
+    name: "Jeetu",
     title: "Creative Director & Lead Visual Designer",
     experience: "8+ Years in Brand & Packaging Design",
     badge: "Creative Direction",
     brand: "tag-malingo",
-    image: "./STAFF/jeetu.webp",
+    image: "/team/jeetu.webp",
     focus: "Brand Identity Systems, Retail Packaging & High-CTR Ad Design",
     bio: "Jeetu leads visual direction across Malingo’s brand, packaging, outdoor, and digital design work. With over 8 years of experience, he pairs clean typography and strong shelf hierarchy with commercial clarity — crafting brand systems and ad suites tailored to each client’s industry.",
     achievements: [
@@ -454,17 +466,23 @@ window.openStaffModal = function(staffKey) {
   const data = STAFF_DOSSIER[staffKey];
   if (!data || !modalOverlay || !modalContent) return;
 
+  const linkedinCta = data.linkedin ? `
+        <a href="${data.linkedin}" target="_blank" rel="noopener noreferrer" class="btn-secondary staff-modal-linkedin">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+          <span>LinkedIn Profile</span>
+        </a>` : '';
+
   modalContent.innerHTML = `
     <div class="staff-modal-top">
       <div class="staff-modal-photo">
-        <img src="${data.image}" alt="${data.name}">
+        <img src="${data.image}" alt="${data.name}" loading="lazy" decoding="async">
       </div>
       <div class="staff-modal-intro">
         <div class="staff-modal-meta">
           <span class="staff-brand-tag ${data.brand}" style="position: static;">${data.badge}</span>
           <span class="staff-modal-exp">★ ${data.experience}</span>
         </div>
-        <h2 class="staff-modal-name">${data.name}</h2>
+        <p class="staff-modal-name">${data.name}</p>
         <p class="staff-modal-title">${data.title}</p>
         <div class="staff-modal-focus">
           <span class="staff-modal-focus-label">Core Focus</span>
@@ -474,10 +492,10 @@ window.openStaffModal = function(staffKey) {
     </div>
 
     <div class="staff-modal-section">
-      <h4 class="staff-modal-heading">Background &amp; Role</h4>
+      <p class="staff-modal-heading">Background &amp; Role</p>
       <p class="staff-modal-bio">${data.bio}</p>
 
-      <h4 class="staff-modal-heading">Key Experience &amp; Highlights</h4>
+      <p class="staff-modal-heading">Key Experience &amp; Highlights</p>
       <ul class="staff-modal-list">
         ${data.achievements.map(a => `
           <li>
@@ -494,8 +512,9 @@ window.openStaffModal = function(staffKey) {
       <div class="staff-modal-cta-row">
         <a href="https://wa.me/message/EWQ6YJE2UQUHA1" target="_blank" rel="noopener noreferrer" class="btn-cta staff-modal-cta">
           <span>Connect With ${data.name.split(' ')[0]}’s Team</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
+        ${linkedinCta}
       </div>
     </div>
   `;
@@ -617,7 +636,7 @@ function initStaffWorksWheel() {
   function startAutoTour() {
     isAutoPlaying = true;
     if (btnAuto) btnAuto.classList.add('active');
-    if (iconPlay) iconPlay.className = 'fa-solid fa-pause';
+    if (iconPlay) iconPlay.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
     if (labelAuto) labelAuto.textContent = 'Pause';
     if (target.current < 1) to(1);
 
@@ -633,7 +652,7 @@ function initStaffWorksWheel() {
     if (!isAutoPlaying) return;
     isAutoPlaying = false;
     if (btnAuto) btnAuto.classList.remove('active');
-    if (iconPlay) iconPlay.className = 'fa-solid fa-play';
+    if (iconPlay) iconPlay.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
     if (labelAuto) labelAuto.textContent = 'Auto-Play';
     clearInterval(autoPlayTimer);
     autoPlayTimer = null;
@@ -665,10 +684,10 @@ function initStaffWorksWheel() {
     overlay.className = 'staff-wheel-card-overlay';
     overlay.innerHTML = `
       <span class="staff-wheel-card-role">${item.badge || ''}</span>
-      <h4 class="staff-wheel-card-title">${item.name || ''}</h4>
+      <p class="staff-wheel-card-title">${item.name || ''}</p>
       <div class="staff-wheel-card-action">
         <span>View Profile</span>
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </div>
     `;
 
@@ -995,7 +1014,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Bartending Education · Training · Consultancy',
     lead: 'BarWizard has been working in the bartending space since 1996. Its offer spans professional academy training, bar consultancy, and event mixology.',
     scope: 'Performance marketing for the April–June 2026 quarter, driving academy lead generation alongside multi-platform reach and community growth.',
-    asset: './CASE_STUDIES/barwizard.webp',
+    asset: '/CASE_STUDIES/barwizard.webp',
     sectionHeading: 'The challenge behind the campaign.',
     challenge: 'Prospective students exploring bartending are looking for a credible course, a practical craft, or a pathway into hospitality. The Q2 2026 campaign paired high-volume platform reach with direct academy enquiry conversion.',
     steps: [
@@ -1024,7 +1043,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Nutraceuticals · B&B Nutretia Health Supplements',
     lead: 'Neofit is a nutritional health brand by B&B Nutretia offering targeted formulations across eye care, multivitamins, calcium, and vitamin D3.',
     scope: 'Multi-platform performance marketing across Instagram and Facebook focused on qualified reach, link traffic, efficient CPM, and lead generation.',
-    asset: './CASE_STUDIES/neofit.webp',
+    asset: '/CASE_STUDIES/neofit.webp',
     sectionHeading: 'The challenge behind the campaign.',
     challenge: 'With a supplement range spanning distinct wellness needs, Neofit needed creative and media targeting that connected each product line to the exact health need-state while maintaining lean acquisition costs.',
     steps: [
@@ -1054,7 +1073,7 @@ const CASE_STUDIES_DATA = {
     meta: 'EV Charging Infrastructure · 30–240 kW Fast Chargers',
     lead: 'Livanto Green Infra builds EV charging infrastructure including 30–240 kW fast chargers, charging management software, and turnkey support for homes, businesses, and fleets.',
     scope: 'Performance marketing and high-volume lead generation targeting residential, commercial, and fleet EV charging buyers.',
-    asset: './CASE_STUDIES/livanto.webp',
+    asset: '/CASE_STUDIES/livanto.webp',
     sectionHeading: 'The challenge behind the campaign.',
     challenge: 'EV charging infrastructure is a considered technical purchase where homeowners, commercial operators, and fleet managers evaluate different specs. The campaign translated technical charging hardware into clear enquiry hooks at ₹15.35 blended CPL.',
     steps: [
@@ -1082,7 +1101,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Financial Technology · Consumer & Merchant Services',
     lead: 'Paytm speaks simultaneously to everyday consumers making digital payments and merchants relying on Soundbox, UPI, and financial tools. Malingo crafted social media content writing across Instagram and Facebook.',
     scope: 'Social media content writing for Instagram and Facebook across consumer and merchant digital payment propositions.',
-    asset: './CASE_STUDIES/paytm.webp',
+    asset: '/CASE_STUDIES/paytm.webp',
     sectionHeading: 'The brand, its audience, and its voice.',
     challenge: 'Serving both mass-market consumers and business merchants requires simplifying complex financial features into clear, instantly recognisable social posts without diluting trust.',
     steps: [
@@ -1103,7 +1122,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Green Finance · Publicly Listed EV & Solar Financing',
     lead: 'Mufin Green Finance sits at the intersection of listed NBFC finance and clean mobility, powering EV and solar infrastructure financing across India.',
     scope: 'Multi-platform social media marketing spanning LinkedIn, Instagram, and Facebook.',
-    asset: './CASE_STUDIES/mufin.webp',
+    asset: '/CASE_STUDIES/mufin.webp',
     sectionHeading: 'The brand, its audience, and its voice.',
     challenge: 'Green financing combines institutional credibility with emerging climate-tech narratives. Malingo tailored messaging across LinkedIn for corporate/investor stakeholders and Instagram/Facebook for broader clean-energy awareness.',
     steps: [
@@ -1124,7 +1143,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Cosmetics · Accessible Beauty',
     lead: 'Intrend Colours offers an expansive cosmetics range built around vibrant shades, matte finishes, and an accessible everyday price point.',
     scope: 'Social media marketing across Instagram and Facebook focused on shade discovery and visual brand recognition.',
-    asset: './CASE_STUDIES/intrend.webp',
+    asset: '/CASE_STUDIES/intrend.webp',
     sectionHeading: 'The brand, its audience, and its voice.',
     challenge: 'In beauty and cosmetics, buyers notice shade payoff and finish before reading a single line of copy. The social grid needed repeatable formats that spotlighted 30+ SKUs while keeping the feed cohesive.',
     steps: [
@@ -1145,7 +1164,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Paints · Primers · Wall Care',
     lead: 'Colour Valley India manufactures interior and exterior paints, primers, and protective wall-care formulations built around colour vibrancy and durability.',
     scope: 'Social media marketing across Instagram and Facebook highlighting product performance and finishes.',
-    asset: './CASE_STUDIES/colourvalley.webp',
+    asset: '/CASE_STUDIES/colourvalley.webp',
     sectionHeading: 'The brand, its audience, and its voice.',
     challenge: 'Technical paint and primer benefits only click when homeowners, contractors, and dealers can picture the finished surface. Creative direction turned formulations into tangible visual transformations.',
     steps: [
@@ -1166,7 +1185,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Men’s Fashion · Contemporary Apparel (Ludhiana)',
     lead: 'Based in Ludhiana, Starfox Fashion is a contemporary men’s apparel label with a customer base exceeding 100,000. Malingo worked across both its visual brand system and digital social channels.',
     scope: 'Logo design, comprehensive brand guidelines, outdoor advertising, and social media marketing across Instagram and Facebook.',
-    asset: './CASE_STUDIES/starfox_brand.webp',
+    asset: '/CASE_STUDIES/starfox_brand.webp',
     sectionHeading: 'Giving the brand one unmistakable identity.',
     challenge: 'Fast-growing apparel labels lose equity when billboards, retail tags, and Instagram feeds look disconnected. Malingo aligned Starfox’s logo, outdoor hoardings, and social creative into one cohesive brand system.',
     steps: [
@@ -1192,7 +1211,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Gardening & Eco-Living',
     lead: 'Malee is a modern gardening and eco-living brand. Malingo built its visual identity system from the ground up — covering logo design, brand guidelines, and outdoor advertising.',
     scope: 'Logo design, comprehensive brand guidelines, and outdoor advertising.',
-    asset: './CASE_STUDIES/malee.webp',
+    asset: '/CASE_STUDIES/malee.webp',
     sectionHeading: 'Building an identity rooted in everyday clarity.',
     challenge: 'In a tactile category centred on plants and home gardens, the brand needed a friendly, structured visual identity practical enough to scale cleanly from digital touchpoints to highway billboards.',
     steps: [
@@ -1213,7 +1232,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Consumer Electronics',
     lead: 'Lytage operates in consumer electronics. Malingo delivered a complete brand design system spanning logo architecture, brand guidelines, and transit/outdoor advertising.',
     scope: 'Complete brand design, logo design, outdoor advertising, and corporate brand guidelines.',
-    asset: './CASE_STUDIES/lytage.webp',
+    asset: '/CASE_STUDIES/lytage.webp',
     sectionHeading: 'Engineering coherence across every brand touchpoint.',
     challenge: 'Electronics brands must signal precision and reliability across hardware boxes, retail spaces, and outdoor transit media. Malingo built a sharp geometric system engineered for repeatability.',
     steps: [
@@ -1234,7 +1253,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Food · Packaged California Almonds (Chougan)',
     lead: 'For California Nuts, Malingo designed the California Almonds pouch under the Chougan mark — placing the product name front and centre with natural appetite cues.',
     scope: 'Retail food packaging design engineered for instant shelf legibility.',
-    asset: './CASE_STUDIES/pack_california.webp',
+    asset: '/CASE_STUDIES/pack_california.webp',
     sectionHeading: 'What the product needs its pack to say.',
     challenge: 'Dry-fruit aisles are crowded and fast-scanned. The pack had to establish purity, quality, and almond imagery at arm’s length before a shopper reads the fine print.',
     steps: [
@@ -1255,7 +1274,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Food & Beverages · Desi Popz (Kaccha Aam)',
     lead: 'Go Desi Desi Popz brings the tangy Kaccha Aam flavour straight to the front of the pack with an unmistakably legible ₹5 impulse price callout.',
     scope: 'Small-format FMCG pouch packaging design for high-velocity retail shelves.',
-    asset: './CASE_STUDIES/pack_godesi.webp',
+    asset: '/CASE_STUDIES/pack_godesi.webp',
     sectionHeading: 'What the product needs its pack to say.',
     challenge: 'At a ₹5 impulse price point, a small-format snack pack has milliseconds to convey bold Indian flavour personality and affordability in crowded kirana and modern retail counters.',
     steps: [
@@ -1276,7 +1295,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Restaurants · Food Service Takeaway',
     lead: 'For Mithai Magic, Malingo designed a distinctive branded sleeve for takeaway food containers — extending the hospitality experience beyond the counter.',
     scope: 'Food-service takeaway container sleeve and packaging design.',
-    asset: './CASE_STUDIES/pack_mithai.webp',
+    asset: '/CASE_STUDIES/pack_mithai.webp',
     sectionHeading: 'What the product needs its pack to say.',
     challenge: 'For sweet shops and food-service brands, most customers experience the product at home or when gifting. A generic container wastes the strongest brand touchpoint.',
     steps: [
@@ -1297,7 +1316,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Restaurants · Multi-Format Food Packaging',
     lead: 'Veg House spans multiple takeaway container shapes unified by one cohesive visual system and the signature tagline “Where every flavour tells a story.”',
     scope: 'Multi-format restaurant takeaway packaging system across bowls and boxes.',
-    asset: './CASE_STUDIES/pack_veghouse.webp',
+    asset: '/CASE_STUDIES/pack_veghouse.webp',
     sectionHeading: 'What the product needs its pack to say.',
     challenge: 'Delivery orders rarely ship in a single box size. Veg House needed a flexible packaging architecture that looked unmistakably unified across every bowl, tub, and carton.',
     steps: [
@@ -1318,7 +1337,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Cosmetics & Skincare · Sun Shield Protective Lotion',
     lead: 'Jovees Premium Sun Shield Protective Lotion balances clean dermatological credibility with effortless scannability of SPF 40 and PA sun-protection details.',
     scope: 'Skincare box and lotion packaging design for Jovees Premium.',
-    asset: './CASE_STUDIES/pack_jovees.webp',
+    asset: '/CASE_STUDIES/pack_jovees.webp',
     sectionHeading: 'What the product needs its pack to say.',
     challenge: 'Skincare buyers demand both premium aesthetic trust and immediate functional clarity on SPF rating and protection spectrum.',
     steps: [
@@ -1339,7 +1358,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Skincare & Personal Care · Coffee & Love Scrub',
     lead: 'Pulp Coffee & Love breaks away from predictable clinical skincare whites with a bold dark matte pouch and high-contrast pink graphic typography.',
     scope: 'D2C skincare spout-pouch packaging design for Pulp Coffee & Cacao Scrub.',
-    asset: './CASE_STUDIES/pack_pulp.webp',
+    asset: '/CASE_STUDIES/pack_pulp.webp',
     sectionHeading: 'What the product needs its pack to say.',
     challenge: 'Modern D2C skincare lives equally on retail shelves and social feeds. Pulp needed a distinct visual code that stood out immediately against minimalist pastel competitors.',
     steps: [
@@ -1360,7 +1379,7 @@ const CASE_STUDIES_DATA = {
     meta: 'Agriculture & Crop Care · Vestar (Paclobutrazole 40% SC)',
     lead: 'For Bharat Certis, Malingo designed packaging for Vestar, a Paclobutrazole 40% SC plant growth regulator engineered for crisp technical clarity across rural and dealer distribution.',
     scope: 'Technical agri-science product packaging design for Vestar.',
-    asset: './CASE_STUDIES/pack_bharat.webp',
+    asset: '/CASE_STUDIES/pack_bharat.webp',
     sectionHeading: 'What the product needs its pack to say.',
     challenge: 'In crop protection and agriculture, clarity prevents costly misuse. Dealers and farmers need the product name, active formulation, and category unmistakable at a glance.',
     steps: [
@@ -1381,7 +1400,7 @@ const CASE_STUDIES_DATA = {
     meta: 'PC & Mobile Hardware · Medusa Keyboard & Mouse Combo',
     lead: 'Dyazo Medusa is a gaming keyboard-and-mouse combo box that places both hardware pieces cleanly in view so shoppers immediately know what is inside.',
     scope: 'Consumer hardware box packaging design for Dyazo Medusa combo.',
-    asset: './CASE_STUDIES/pack_dyazo.webp',
+    asset: '/CASE_STUDIES/pack_dyazo.webp',
     sectionHeading: 'What the product needs its pack to say.',
     challenge: 'Tech accessory buyers compare boxes rapidly online and in-store. The packaging had to showcase the full combo hardware and gaming aesthetic clearly without visual clutter.',
     steps: [
@@ -1402,7 +1421,7 @@ const CASE_STUDIES_DATA = {
     meta: 'B2B Service · Message-Led Proposition Packaging',
     lead: 'Incase takes a sharp message-led packaging approach: a bold blue box carrying the headline “Increase Project Speed By Months At Zero Extra Cost.”',
     scope: 'Conceptual message-led B2B service proposition packaging design.',
-    asset: './CASE_STUDIES/pack_incase.webp',
+    asset: '/CASE_STUDIES/pack_incase.webp',
     sectionHeading: 'What the product needs its pack to say.',
     challenge: 'Intangible B2B services are hard to make memorable. Using physical packaging as a tactile billboard turns a core business promise into something stakeholders hold and remember.',
     steps: [
@@ -1545,7 +1564,7 @@ function initCaseStudiesAndLightbox() {
         <div class="case-modal-footer">
           <button type="button" class="btn-cta" id="case-cta-contact">
             <span>Discuss a Similar Project</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
           <button type="button" class="case-modal-close" id="case-footer-close">Back to Case Studies ↑</button>
         </div>
@@ -1619,7 +1638,7 @@ function initCaseStudiesAndLightbox() {
     if (!btn) return;
     const caseId = btn.getAttribute('data-case-open');
     card.addEventListener('click', (e) => {
-      if (e.target.closest('[data-lightbox]') || e.target.closest('button')) return;
+      if (e.target.closest('a, [data-lightbox], button')) return;
       openCaseModal(caseId, true);
     });
   });
@@ -1748,7 +1767,7 @@ function initContactForm() {
 
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" style="color:#fff;"></i> <span class="btn-text">Sending to Malingo &amp; TBO Desk...</span>';
+      btn.innerHTML = '<svg class="icon icon-spin" style="color:#fff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> <span class="btn-text">Sending to Senior Team...</span>';
     }
 
     const nameVal = (formData.get('client_name') || '').toString().trim();
@@ -1788,7 +1807,7 @@ function initContactForm() {
       }
 
       if (btn) {
-        btn.innerHTML = '✓ Sent to Malingo &amp; TBO Desks';
+        btn.innerHTML = '✓ Sent to Senior Team';
         btn.style.background = '#10B981';
         btn.style.borderColor = '#34D399';
       }
